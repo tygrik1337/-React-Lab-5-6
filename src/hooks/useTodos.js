@@ -8,7 +8,7 @@ export const useTodos = () => {
 
   
   const [currentPage, setCurrentPage] = useState(1);
-  const [limitPerPage, _setLimitPerPage] = useState(10);
+  const [limitPerPage,] = useState(10);
   const [totalTodos, setTotalTodos] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -68,18 +68,13 @@ export const useTodos = () => {
 
   
   const editTodoTitle = async (id, newTitle) => {
-    try {
-      const res = await fetch(`https://dummyjson.com/todos/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ todo: newTitle }),
-      });
-      const updated = await res.json();
-      setTodos(todos.map((t) => (t.id === id ? { ...t, todo: updated.todo } : t)));
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+  try {
+    
+    setTodos(todos.map((t) => (t.id === id ? { ...t, todo: newTitle } : t)));
+  } catch (err) {
+    setError(err.message);
+  }
+};
 
   
   const filteredTodos = todos.filter((todo) =>
