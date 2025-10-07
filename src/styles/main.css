@@ -16,7 +16,7 @@ body {
   background: #fff;
   margin-top: 60px;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   padding: 30px 25px;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -78,6 +78,23 @@ form button:hover {
   transform: translateY(-1px);
 }
 
+/* ===== Search Bar ===== */
+.search-input {
+  width: 82.4%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.search-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 4px rgba(74, 144, 226, 0.4);
+}
+
 /* ===== Todo List ===== */
 ul {
   list-style: none;
@@ -107,7 +124,7 @@ li:hover {
   transform: scale(1.01);
 }
 
-/* ===== Text (з перекресленням тільки тексту) ===== */
+/* ===== Todo Text ===== */
 li .todo-text {
   flex: 1;
   word-wrap: break-word;
@@ -120,6 +137,36 @@ li.completed .todo-text {
   color: #999;
 }
 
+/* ===== Editing Mode ===== */
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.edit-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+.save-btn {
+  background: #5cb85c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: #449d44;
+}
+
 /* ===== Checkbox ===== */
 input[type="checkbox"] {
   width: 18px;
@@ -128,23 +175,64 @@ input[type="checkbox"] {
   accent-color: #4a90e2;
 }
 
-/* ===== Delete Button ===== */
+/* ===== Buttons ===== */
 li button {
   background: none;
   border: none;
-  color: #d9534f;
-  font-size: 18px;
+  color: #5484cc;
+  font-size: 15px;
   cursor: pointer;
   transition: 0.2s;
   flex-shrink: 0;
 }
 
 li button:hover {
-  color: #b52b27;
+  color: #5484cc;
   transform: scale(1.1);
 }
 
-/* ===== Empty state ===== */
+.edit-btn {
+  color: #4a90e2;
+  font-size: 16px;
+}
+
+.edit-btn:hover {
+  color: #357ab7;
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 8px 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pagination button:hover {
+  background: #357ab7;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 500;
+  color: #555;
+}
+
+/* ===== Empty State ===== */
 .empty {
   text-align: center;
   color: #888;
