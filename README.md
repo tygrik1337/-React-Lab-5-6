@@ -1,16 +1,63 @@
-# React + Vite
+graph TD
+    A[App.jsx] --> B[TodoList.jsx]
+    B --> C[SearchBar.jsx]
+    B --> D[AddTodoForm.jsx]
+    B --> E[PaginationControls.jsx]
+    B --> F[TodoItem.jsx]
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+    B --> G[useTodos.js]
 
-Currently, two official plugins are available:
+    subgraph Components
+      C
+      D
+      E
+      F
+    end
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    subgraph Hooks
+      G
+    end
 
-## React Compiler
+    subgraph Styles
+      H[main.css]
+    end
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+    A --> H
+    B --> H
+    F --> H
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+Опис діаграми
+
+Додаток побудований за компонентною архітектурою React із розподілом на логіку (hooks) і відображення (UI-компоненти):
+
+App.jsx — головний компонент, підключає стилі й рендерить TodoList.
+
+TodoList.jsx — головний контейнер для списку задач.
+
+Використовує користувацький хук useTodos для отримання, додавання, видалення, редагування та фільтрації даних.
+
+Рендерить усі допоміжні компоненти:
+
+SearchBar — поле пошуку.
+
+AddTodoForm — форма додавання нової задачі.
+
+PaginationControls — керування сторінками.
+
+TodoItem — окремий елемент списку.
+
+useTodos.js — кастомний хук, що містить бізнес-логіку:
+
+отримання даних з API,
+
+зміна стану задач,
+
+фільтрація (пошук),
+
+пагінація,
+
+редагування.
+
+main.css — глобальні стилі для всіх компонентів (зовнішній вигляд, кольори, відступи, анімації).
